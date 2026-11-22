@@ -1,0 +1,22 @@
+
+> fitstart-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/claude/StartFit/frontend
+
+stderr | src/pages/Treino.test.jsx > Treino > sem treino aberto, lista as rotinas para iniciar
+
+ ✓ src/pages/Treino.test.jsx (3 tests) 143ms
+stderr | src/pages/Login.test.jsx > Login > mostra erros de validação sem chamar a API
+
+ ✓ src/pages/Login.test.jsx (3 tests) 375ms
+ ✓ src/utils/rotina.test.js (6 tests) 3ms
+ ✓ src/utils/treino.test.js (7 tests) 3ms
+ ✓ src/utils/validacao.test.js (4 tests) 3ms
+
+ Test Files  5 passed (5)
+      Tests  23 passed (23)
+   Start at  00:20:10
+   Duration  4.50s (transform 196ms, setup 306ms, collect 627ms, tests 526ms, environment 1.74s, prepare 480ms)
+
