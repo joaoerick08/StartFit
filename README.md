@@ -71,6 +71,31 @@ O front-end sobe em `http://localhost:5173`.
 
 No front-end, a variável `VITE_API_URL` define o endereço da API (padrão `http://localhost:8080`).
 
+## Testes
+
+```
+cd backend  && mvn test      # JUnit 5 + Mockito (services e JWT)
+cd frontend && npm test      # Vitest + Testing Library
+```
+
+O plano e os casos de teste estão em [`TestCasePlan.md`](TestCasePlan.md); os resultados e defeitos encontrados, em [`docs/EvidenciasDeTestes.md`](docs/EvidenciasDeTestes.md). O uso de IA no desenvolvimento está documentado em [`Registro_de_Utilizacao_da_IA.pdf`](Registro_de_Utilizacao_da_IA.pdf).
+
+## Endpoints principais
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/auth/register`, `/auth/login` | Cadastro e login (devolvem o token JWT) |
+| GET | `/exercicios?grupo=` | Biblioteca de exercícios |
+| GET, POST | `/rotinas` | Listar e criar rotinas |
+| GET, PUT, DELETE | `/rotinas/{id}` | Consultar, editar e excluir rotina |
+| POST | `/treinos` | Iniciar treino a partir de uma rotina |
+| GET | `/treinos/em-andamento` | Treino aberto (204 se não houver) |
+| PUT | `/treinos/series/{id}` | Registrar repetições, carga e conclusão da série |
+| POST | `/treinos/{id}/finalizar` | Finalizar o treino |
+| GET | `/treinos`, `/treinos/{id}` | Histórico e detalhe |
+
+Todas as rotas, exceto `/health` e `/auth/**`, exigem `Authorization: Bearer <token>`.
+
 ## Padrões de desenvolvimento
 
 - **Git:** branch `main` protegida; trabalho em branches `feature/nome-da-funcionalidade` e integração por Pull Request com revisão.
