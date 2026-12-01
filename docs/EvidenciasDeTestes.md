@@ -9,10 +9,6 @@
 | Back-end (JUnit + Mockito) | `cd backend && mvn test` | 25 testes escritos (24 novos + `HealthControllerTest`) | **Executado** |25 testes passaram, 0 falhas
 | Aceitação manual | Roteiro das seções 4 e 5 do `TestCasePlan.md` | - | **Pendente de execução** |
 
-> Os testes do back-end foram escritos, mas não puderam ser compilados nem executados no ambiente em que o código foi gerado (sem acesso ao repositório Maven). Antes da entrega, rodar `mvn test` e colar a saída aqui.
-
-**Saída do back-end (colar após executar):**
-
 ```
  Results:
 [INFO] 
@@ -40,3 +36,17 @@
 | R-02 | Token guardado em `localStorage` | Exposto a XSS; avaliar cookie `HttpOnly` em evolução futura |
 | R-03 | Sem limite de tentativas de login | Avaliar limitação de taxa em evolução futura |
 | R-04 | Testes de integração com banco real (Testcontainers) não implementados | Compensado pelos casos manuais CM-01 a CM-07 |
+## 4. Execução do roteiro manual (01/12/2026)
+
+Executado no navegador, com a API e o PostgreSQL reais.
+
+| Passo | Resultado esperado | Resultado | Evidência |
+|---|---|---|---|
+| Acessar rota protegida sem login (CM-01) | Erro 401 | Passou | docs/evidencias/01-erro-401-sem-login.png |
+| Tela inicial após login | Tela inicial exibida | Passou | docs/evidencias/02-inicio.png |
+| Criar rotina | Rotina aparece na lista | Passou | docs/evidencias/03-rotina.png |
+| Iniciar treino e registrar séries | Séries da rotina exibidas e editáveis | Passou | docs/evidencias/04-treino.png |
+| Finalizar sem marcar nenhuma série | Sistema recusa e mostra mensagem | Passou | docs/evidencias/05-finalizar-sem-marcar-serie.png |
+| Histórico de treinos | Treino finalizado listado com os valores | Passou | docs/evidencias/06-historico.png |
+
+Defeitos encontrados nesta execução: nenhum.
