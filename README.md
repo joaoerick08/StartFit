@@ -78,7 +78,7 @@ cd backend  && mvn test      # JUnit 5 + Mockito (services e JWT)
 cd frontend && npm test      # Vitest + Testing Library
 ```
 
-O plano e os casos de teste estão em [`TestCasePlan.md`](TestCasePlan.md); os resultados e defeitos encontrados, em [`docs/EvidenciasDeTestes.md`](docs/EvidenciasDeTestes.md). O uso de IA no desenvolvimento está documentado em [`Registro_de_Utilizacao_da_IA.pdf`](Registro_de_Utilizacao_da_IA.pdf).
+O plano e os casos de teste estão em [`TestCasePlan.md`](TestCasePlan.md); os resultados e defeitos encontrados, em [`docs/EvidenciasDeTestes.md`](docs/EvidenciasDeTestes.md). O uso de IA no desenvolvimento está documentado em [`Registro_de_Utilização_da_IA.pdf`](Registro_de_Utilização_da_IA.pdf).
 
 ## Endpoints principais
 
