@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Front-end (Vitest) | `cd frontend && npm test` | 5 arquivos, **23 testes passaram**, 0 falhas (saída completa em `docs/saida-testes-frontend.txt`) | Executado |
 | Front-end (build) | `cd frontend && npm run build` | Build concluído sem erros | Executado |
-| Back-end (JUnit + Mockito) | `cd backend && mvn test` | 25 testes escritos (24 novos + `HealthControllerTest`) | **Pendente de execução** |
+| Back-end (JUnit + Mockito) | `cd backend && mvn test` | 25 testes escritos (24 novos + `HealthControllerTest`) | **Executado** |25 testes passaram, 0 falhas
 | Aceitação manual | Roteiro das seções 4 e 5 do `TestCasePlan.md` | - | **Pendente de execução** |
 
 > Os testes do back-end foram escritos, mas não puderam ser compilados nem executados no ambiente em que o código foi gerado (sem acesso ao repositório Maven). Antes da entrega, rodar `mvn test` e colar a saída aqui.
@@ -14,7 +14,12 @@
 **Saída do back-end (colar após executar):**
 
 ```
-(colar aqui o resultado de mvn test)
+ Results:
+[INFO] 
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
 ```
 
 ## 2. Defeitos identificados e correções
