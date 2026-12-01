@@ -2,7 +2,7 @@
 
 Aplicativo web de controle de treinos para iniciantes. Permite montar rotinas, registrar cada treino (séries, repetições e cargas) e consultar o histórico.
 
-Projeto acadêmico de Análise e Desenvolvimento de Sistemas (disciplina Programar em Linguagem Interpretada).
+Projeto acadêmico de Análise e Desenvolvimento de Sistemas (disciplina Projeto Intregador).
 
 - **Equipe:** João Erick Moura da Silva
 - **Professor:** Jeremias Serafim Araujo
