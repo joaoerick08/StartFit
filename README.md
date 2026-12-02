@@ -27,19 +27,23 @@ fitstart/
 |-- docs/                 # artefatos das macro entregas (PDF)
 |-- backend/              # API Spring Boot
 |-- frontend/             # aplicação React + Vite
-|-- docker-compose.yml    # PostgreSQL para desenvolvimento
 `-- .env.example          # variáveis de ambiente de exemplo
 ```
 
 ## Como executar
 
-Pré-requisitos: Java 21, Maven, Node.js 20 ou superior e Docker (para o banco).
+Pré-requisitos: Java 21, Maven, Node.js 20 ou superior e PostgreSQL instalado e em execução.
 
 **1. Banco de dados**
 
+Com o PostgreSQL em execução, crie o usuário e o banco do projeto (no pgAdmin, em *Query Tool*, ou no `psql`), um comando por vez:
+
+```sql
+CREATE USER fitstart WITH PASSWORD 'fitstart';
+CREATE DATABASE fitstart OWNER fitstart;
 ```
-docker compose up -d
-```
+
+Esses valores são os padrões do projeto (veja *Variáveis de ambiente*). Para usar outros, defina `DB_URL`, `DB_USER` e `DB_PASSWORD`.
 
 **2. Back-end** (pasta `backend`)
 
