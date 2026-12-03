@@ -36,3 +36,16 @@ describe("formatarDuracao", () => {
     expect(formatarDuracao("2026-11-21T10:00:00", "2026-11-21T11:05:00")).toBe("1h 05min");
   });
 });
+describe("casos de borda de data e duração", () => {
+  it("formatarData aceita data sem hora", () => {
+    expect(formatarData("2026-11-21")).toBe("21/11/2026");
+  });
+
+  it("formatarDuracao devolve vazio quando falta o início", () => {
+    expect(formatarDuracao(null, "2026-11-21T10:00:00")).toBe("");
+  });
+
+  it("formatarDuracao não devolve valor negativo se o fim for anterior ao início", () => {
+    expect(formatarDuracao("2026-11-21T10:30:00", "2026-11-21T10:00:00")).toBe("0 min");
+  });
+});
