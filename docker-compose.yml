@@ -1,5 +1,6 @@
-# Banco PostgreSQL para desenvolvimento local.
-# Uso: docker compose up -d
+# Ambiente completo local: banco + API + front-end.
+#   docker compose up -d --build        -> app em http://localhost:5173
+#   docker compose up -d db             -> apenas o banco (desenvolvimento sem Docker para API/front)
 services:
   db:
     image: postgres:16
@@ -12,6 +13,36 @@ services:
       - "5432:5432"
     volumes:
       - fitstart-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitstart"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: fitstart-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/fitstart
+      DB_USER: fitstart
+      DB_PASSWORD: fitstart
+      JWT_SECRET: ${JWT_SECRET:-troque-por-uma-chave-longa-e-aleatoria-para-producao}
+      CORS_ORIGIN: http://localhost:5173
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    container_name: fitstart-web
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
 
 volumes:
   fitstart-data:
