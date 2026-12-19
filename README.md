@@ -11,8 +11,8 @@ Projeto acadêmico de Análise e Desenvolvimento de Sistemas (disciplina Projeto
 
 | Item | Endereço |
 |---|---|
-| Aplicação (front-end) | `https://SEU-FRONT.vercel.app` *(preencher após a implantação)* |
-| API (back-end) | `https://SUA-API.onrender.com` (teste em `/health`) |
+| Aplicação (front-end) | https://start-fit-kappa.vercel.app |
+| API (back-end) | https://fitstart-api-v1ef.onrender.com (teste em `/health`) |
 
 > Na hospedagem gratuita do Render a API "dorme" após alguns minutos sem uso; o primeiro acesso pode levar cerca de 1 minuto. Abra `/health` antes da demonstração.
 
